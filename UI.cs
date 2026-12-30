@@ -11,6 +11,20 @@ using System.Collections.Generic;
 using System.Drawing.Drawing2D;
 
 partial class PinSave {
+ [System.Runtime.InteropServices.DllImport("dwmapi.dll")]
+ static extern int DwmSetWindowAttribute(IntPtr hwnd,int attribute,ref int value,int size);
+
+ protected override void OnHandleCreated(EventArgs e){
+  base.OnHandleCreated(e);
+  if(SystemInformation.HighContrast)return;
+  int enabled=1, caption=ColorTranslator.ToWin32(bg), text=ColorTranslator.ToWin32(Color.White);
+  // Older Windows 10 builds use attribute 19 for immersive dark mode.
+  if(DwmSetWindowAttribute(Handle,20,ref enabled,4)<0)
+   DwmSetWindowAttribute(Handle,19,ref enabled,4);
+  // Windows 11 supports explicit caption and text colors.
+  DwmSetWindowAttribute(Handle,35,ref caption,4);
+  DwmSetWindowAttribute(Handle,36,ref text,4);
+ }
  static Color Hex(string s){return ColorTranslator.FromHtml("#"+s);}
  static Color bg=Hex("13151E"), panel=Hex("212431"), accent=Hex("FF657D"), muted=Hex("B2B7CB");
  static string config=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PinSave","folder.txt");
