@@ -3,7 +3,7 @@
   <h1>PinSave</h1>
   <p>Картинки, GIF и видео из Pinterest в один клик после вставки ссылки.</p>
   <p><a href="https://github.com/turned-afk/PinSave/releases/latest/download/PinSave.exe"><strong>↓ Скачать PinSave для Windows</strong></a> · <a href="https://github.com/turned-afk/PinSave/releases">Все версии</a></p>
-  <img src="assets/preview.png" width="592" alt="Окно PinSave с выбором формата и папки">
+  <img src="docs/images/preview.png" width="592" alt="Окно PinSave с выбором формата и папки">
 </div>
 
 ## Первый запуск
@@ -31,9 +31,21 @@ PinSave сначала проверяет версию из каталога `or
 
 Попробуй открыть пин в браузере и скопировать полный адрес страницы вместо короткой ссылки. Для закрытых пинов и видео, доступных только в виде потока HLS, загрузка не поддерживается.
 
+## Структура проекта
+
+```text
+src/
+  PinSave.cs       Загрузка файлов и точка входа
+  UI.cs            Окно приложения и настройки
+assets/            Иконка и логотип
+docs/images/       Скриншоты для README
+build.cmd          Сборка приложения
+dist/              Локальные сборки (исключены из Git)
+```
+
 ## Сборка из исходников
 
-На 64-разрядной Windows с .NET Framework 4.8 запусти `build.cmd` из корня проекта. Скрипт соберёт `PinSave.exe` со встроенной иконкой. Сторонние пакеты не нужны.
+На 64-разрядной Windows с .NET Framework 4.8 запусти `build.cmd` из корня проекта. Скрипт соберёт `dist\PinSave.exe` со встроенной иконкой. Сторонние пакеты не нужны.
 
 ---
 
